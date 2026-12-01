@@ -1,3 +1,5 @@
 [Context]
-devices=!all
-filesystems=!xdg-download
+shared=!ipc
+sockets=!x11
+devices=!all;dri
+filesystems=!~/.mozilla;!xdg-config/microsoft-edge/NativeMessagingHosts;!~/.var/app/com.microsoft.Edge/config/microsoft-edge/NativeMessagingHosts;!xdg-config/google-chrome/NativeMessagingHosts;!xdg-download;!~/.var/app/org.chromium.Chromium/config/chromium/NativeMessagingHosts;!xdg-config/vivaldi/NativeMessagingHosts;!xdg-config/chromium/NativeMessagingHosts;!xdg-config/BraveSoftware/Brave-Browser/NativeMessagingHosts;!~/.var/app/com.google.Chrome/config/google-chrome/NativeMessagingHosts;!xdg-config/BraveSoftware/Brave-Origin/NativeMessagingHosts

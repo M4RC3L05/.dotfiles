@@ -1,2 +1,4 @@
 [Context]
-filesystems=!host
+shared=!network
+devices=!all;dri
+filesystems=~/.MakeMKV:ro;!host

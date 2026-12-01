@@ -1,3 +1,5 @@
 [Context]
+shared=!ipc
+sockets=!x11
 devices=!all;dri
-filesystems=/home/main/Documents/games;/run/media/main/main2/Media/Games
+filesystems=/run/media/main/main2/Media/Games;/home/main/Documents/games

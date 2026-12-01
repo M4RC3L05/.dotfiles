@@ -1,3 +1,4 @@
 [Context]
+shared=!ipc
+sockets=!pcsc;!x11
 devices=!all;dri
-filesystems=!xdg-videos;!xdg-pictures;!xdg-download

@@ -1,4 +1,6 @@
 [Context]
+shared=!ipc
+sockets=!x11
 devices=!all;dri
 features=!bluetooth
 filesystems=!/media;!xdg-music;!/run/media;!xdg-run/app/com.discordapp.Discord;!xdg-pictures;!/mnt

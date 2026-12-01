@@ -1,2 +1,4 @@
 [Context]
-filesystems=/home/main/Documents/rips;/run/media/main/main3/Media
+shared=!ipc
+sockets=!fallback-x11
+filesystems=/run/media/main/main3/Media;/home/main/Documents/rips

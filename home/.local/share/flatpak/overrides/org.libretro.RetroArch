@@ -1,2 +1,5 @@
 [Context]
-filesystems=/run/media/main/main3/Media:ro;/home/main/Documents/rips;!host
+shared=!ipc;!network
+sockets=!fallback-x11
+devices=!all;dri
+filesystems=!xdg-run/discord-ipc-0;!xdg-run/app/com.discordapp.Discord;/run/media/main/main3/Media:ro;/home/main/Documents/rips;!host

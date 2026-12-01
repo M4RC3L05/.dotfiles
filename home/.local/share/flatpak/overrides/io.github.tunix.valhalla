@@ -1,2 +1,4 @@
 [Context]
-filesystems=/home/main/.local/share/chairlift/wallpaper-slideshow/png:ro;
+shared=!ipc
+sockets=!fallback-x11;!x11
+filesystems=/home/main/.local/share/chairlift/wallpaper-slideshow/png:ro

@@ -1,0 +1,4 @@
+[Context]
+shared=!ipc;!network
+sockets=!fallback-x11
+filesystems=!xdg-run/app/com.discordapp.Discord;xdg-music:ro
