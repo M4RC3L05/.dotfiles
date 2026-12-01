@@ -26,13 +26,32 @@ main() {
       done | delta --paging=never
       ;;
     adopt)
-      nomalized_path="$(realpath "$2")"
-      if [ -d "$nomalized_path" ] && [ "$nomalized_path" != / ]; then
-        nomalized_path="$nomalized_path/"
-      fi
+      normalized_path="$(realpath -- "$2")"
 
+      case "$normalized_path" in
+        "$DOTFILES_DIR"|"$DOTFILES_DIR"/*)
+          printf 'Refusing to adopt the dotfiles repo into itself: %s\n' "$normalized_path" >&2
+          exit 1
+          ;;
+        "$HOME_NORMALIZED"*) ;;
+        *)
+          printf 'Refusing to adopt a path outside HOME: %s\n' "$normalized_path" >&2
+          exit 1
+          ;;
+      esac
+
+      rel="${normalized_path#"$HOME_NORMALIZED"}"
       set -x
-      rsync -av --checksum --stats --info=ALL --human-readable --omit-dir-times --mkpath $nomalized_path "$DOTFILES_DIR_FILES${nomalized_path#"$HOME_NORMALIZED"}"
+
+      if [ -d "$normalized_path" ]; then
+        rsync -av --checksum --stats --info=ALL --human-readable \
+          --omit-dir-times --mkpath \
+          "$normalized_path/" "$DOTFILES_DIR_FILES$rel/"
+      else
+        rsync -av --checksum --stats --info=ALL --human-readable \
+          --omit-dir-times --mkpath \
+          "$normalized_path" "$DOTFILES_DIR_FILES$rel"
+      fi
       ;;
     *)
       printf "Command \"%s\" is not valid\n" "$1"
