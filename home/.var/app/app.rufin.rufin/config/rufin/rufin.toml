@@ -1,0 +1,203 @@
+# Rufin's settings. Rufin reads this file when it starts and saves only the keys you change in
+# the app, so comments, order and your own edits stay as you leave them. An edit made while
+# Rufin runs takes effect at its next start. A key left out takes its default.
+
+[general]
+language = "system"
+starting_page = "Home"
+type_to_search = true
+allow_permanent_delete = false
+keep_running_after_close = true
+start_minimized = false
+tray = true
+symbolic_tray_icon = false
+notifications = false
+control_notifications = true
+
+[updates]
+automatic = false
+check_interval_hours = 1
+notifications = true
+
+[appearance]
+theme = "System"
+accent = "System"
+reduce_motion = false
+show_downloaded_badges = true
+show_bottom_bar_rating = false
+seekbar_waveform = false
+lyrics_panel = true
+visualizer_panel = false
+combine_panels = false
+home_blocks = ["Showcase", "QuickMix", "Explore", "MostPlayed", "NewlyAdded", "RecentlyPlayed", "RecentlyReleased", "Genres"]
+
+[grids]
+favorite_badges = true
+star_ratings = false
+
+[home]
+quick_mix = [{ definition = { activity_period = "Lifetime", conditions = [], descending = false, limit = 100, matching = "All", sort_field = "Random" }, template = "Random" }, { definition = { activity_period = "Lifetime", conditions = [{ Rule = { field = "DateAdded", operator = "InTheLast", value = { Number = 30 } } }], descending = true, matching = "All", sort_field = "DateAdded" }, template = "Recently added" }, { definition = { activity_period = "Lifetime", conditions = [{ Rule = { field = "Played", operator = "Is", value = { Bool = false } } }], descending = false, matching = "All", sort_field = "Title" }, template = "Never played" }, { definition = { activity_period = "Monthly", conditions = [{ Rule = { field = "PlayCount", operator = "Above", value = { Number = 1 } } }], descending = true, limit = 50, matching = "All", sort_field = "PlayCount" }, template = "On repeat" }, { definition = { activity_period = "Lifetime", conditions = [{ Rule = { field = "PlayCount", operator = "Above", value = { Number = 2 } } }, { Rule = { field = "LastPlayed", operator = "NotInTheLast", value = { Number = 30 } } }], descending = false, limit = 100, matching = "All", sort_field = "LastPlayed" }, template = "Rediscover" }, { definition = { activity_period = "Lifetime", conditions = [{ Rule = { field = "Favorite", operator = "Is", value = { Bool = true } } }], descending = false, matching = "All", sort_field = "Title" }, template = "Favorites" }]
+size = "Default"
+spacing = "Default"
+blocks = []
+
+[layout]
+narrow_enabled = true
+narrow_threshold = 1300
+
+[layout.default_profile]
+left_sidebar = "Full"
+right_sidebar = "Visible"
+
+[layout.narrow_profile]
+left_sidebar = "Compact"
+right_sidebar = "Visible"
+
+[fullscreen]
+dynamic_background = true
+background_image = false
+lyrics = true
+current_lyrics_line = true
+visualizer = false
+background_blur = 0.08
+pane_boxes = false
+pane_box_opacity = 0.24
+lyrics_under_cover = false
+
+[library]
+use_sort_tags = true
+folder_albums = false
+fit_covers = false
+split_featured_artists = true
+prefer_distinct_track_covers = true
+
+[playback]
+transition_mode = "Gapless"
+crossfade_seconds = 5
+skip_same_album_crossfade = false
+playback_rate = 1.0
+preserve_pitch = true
+audio_fade_on_status_change = true
+skip_unplayable_tracks = true
+clear_queue_includes_current = false
+loudness_normalization = "ReplayGain"
+loudness_normalization_scope = "Album"
+ebu_r128_target_lufs = -23.0
+write_ebu_r128_tags = false
+volume_scale = "Perceptual"
+stream_quality = "original"
+stream_cache_enabled = false
+stream_cache_gigabytes = 2
+stream_cache_skips_local = true
+visualizer_fft_size = 4096
+visualizer_ignore_volume = true
+volume_step = 5
+
+[auto_dj]
+refill_threshold = 1
+refill_count = 5
+similar_artists = true
+same_artist = "Some"
+skip_low_rated = false
+
+[mix]
+albums = false
+limit = 100
+album_limit = 10
+played_filter = "All"
+favorites = false
+
+[lyrics]
+external = false
+providers = ["lrclib", "netease"]
+prefer_server = true
+download_automatically = false
+save_automatically = false
+save_as_sidecar = true
+save_to_source = false
+karaoke_mode = true
+show_romanization = false
+show_furigana = false
+prefer_translations = false
+preferred_translation_language = "en"
+
+[metadata]
+external_lookups = false
+cover_providers = ["musicbrainz", "lastfm"]
+artist_image_providers = ["fanart", "commons"]
+download_artwork_automatically = false
+lastfm_api_key = ""
+fanart_api_key = ""
+
+[metadata.site_links]
+enabled = true
+lastfm = true
+musicbrainz = true
+server = true
+
+[privacy]
+private_mode = false
+cast_proxy = false
+secret_storage = "system-keyring"
+
+[discord]
+enabled = false
+client_id = "1505345384686419979"
+display_type = "application"
+links = true
+show_as_listening = true
+show_paused = false
+
+[web_controller]
+enabled = false
+address = "127.0.0.1"
+port = 1717
+
+[context_menu]
+items = [{ item = "Play", visible = true }, { item = "PlayRadio", visible = true }, { item = "AddToPlaylist", visible = true }, { item = "Favorites", visible = true }, { item = "EditMetadata", visible = true }, { item = "Pins", visible = true }, { item = "GoTo", visible = true }, { item = "Download", visible = true }, { item = "Share", visible = true }]
+rating_visible = true
+
+[radio]
+compact_cards = false
+show_heard = true
+show_suggested = true
+
+[activity_overview]
+tracks = true
+albums = true
+artists = true
+genres = true
+result_count = 3
+show_comparison = true
+show_rufin_in_headline = true
+autoplay_first_track = true
+background_image = true
+dynamic_background = true
+monthly_enabled = true
+monthly_days_before_end = 0
+monthly_days_after_end = 5
+yearly_enabled = true
+yearly_days_before_end = 6
+yearly_days_after_end = 7
+
+[backup]
+enabled = false
+encrypt = false
+retention_count = 2
+frequency = "Off"
+hour = 2
+weekday = 0
+
+[backup.contents]
+activity = true
+favorites = true
+local_imports = true
+playlists = true
+queue = true
+saved_logins = true
+settings = true
+
+[android]
+download_on_mobile_data = false
+mobile_data_stream_cache_ahead = 1
+keep_running_in_background = false
