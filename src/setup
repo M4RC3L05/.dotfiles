@@ -66,44 +66,48 @@ firewall-cmd --permanent --add-port=53317/udp
 firewall-cmd --complete-reload
 
 log_info "Set gnome & gnome apps configs"
-gsettings set "org.gnome.desktop.interface" "gtk-theme" "adw-gtk3-dark"
-gsettings set "org.gnome.desktop.interface" "color-scheme" "prefer-dark"
-gsettings set "org.gnome.desktop.interface" "accent-color" "orange"
-gsettings set "org.gnome.desktop.interface" "monospace-font-name" "Cascadia Code NF 10"
+dconf load / <<'EOF'
+[org/gnome/desktop/calendar]
+show-weekdate=true
 
-gsettings set "org.gnome.settings-daemon.plugins.color" "night-light-enabled" "true"
-gsettings set "org.gnome.settings-daemon.plugins.color" "night-light-temperature" "2500"
-gsettings set "org.gnome.settings-daemon.plugins.color" "night-light-schedule-automatic" "false"
-gsettings set "org.gnome.settings-daemon.plugins.color" "night-light-schedule-from" "18.0"
-gsettings set "org.gnome.settings-daemon.plugins.color" "night-light-schedule-to" "9.0"
+[org/gnome/desktop/interface]
+gtk-theme='adw-gtk3-dark'
+color-scheme='prefer-dark'
+accent-color='orange'
+monospace-font-name='Cascadia Code NF 10'
+gtk-enable-primary-paste=false
 
-gsettings set "org.gnome.desktop.background" "picture-uri" "file:///usr/share/backgrounds/gnome/blobs-l.svg"
-gsettings set "org.gnome.desktop.background" "picture-uri-dark" "file:///usr/share/backgrounds/gnome/blobs-d.svg"
+[org/gnome/settings-daemon/plugins/color]
+night-light-enabled=true
+night-light-temperature=2500
+night-light-schedule-automatic=false
+night-light-schedule-from=18.0
+night-light-schedule-to=9.0
 
-gsettings set "org.gnome.desktop.wm.preferences" "button-layout" "appmenu:minimize,maximize,close"
+[org/gnome/desktop/wm/preferences]
+button-layout='appmenu:minimize,maximize,close'
 
-gsettings set "org.gnome.mutter" "center-new-windows" "true"
+[org/gnome/mutter]
+center-new-windows=true
 
-gsettings set "org.gnome.desktop.interface" "gtk-enable-primary-paste" "false"
+[org/gnome/desktop/search-providers]
+enabled=['org.gnome.Calendar.desktop', 'org.gnome.Calculator.desktop', 'org.gnome.Contacts.desktop']
+disabled=@as []
 
-gsettings set "org.gnome.desktop.search-providers" "enabled" "['org.gnome.Calendar.desktop', 'org.gnome.Calculator.desktop', 'org.gnome.Contacts.desktop']"
-gsettings set "org.gnome.desktop.search-providers" "disabled" "[]"
-gsettings set "org.gnome.shell" "enabled-extensions" "['caffeine@patapon.info', 'legacyschemeautoswitcher@joshimukul29.gmail.com', 'power-status-color@local', 'syncthing-toggle@projectbluefin.io']"
+[org/gnome/shell]
+favorite-apps=['org.mozilla.firefox.desktop', 'org.gnome.Nautilus.desktop', 'io.github.kolunmi.Bazaar.desktop', 'com.mitchellh.ghostty.desktop']
+enabled-extensions=['caffeine@patapon.info', 'legacyschemeautoswitcher@joshimukul29.gmail.com', 'power-status-color@local', 'syncthing-toggle@projectbluefin.io']
 
-log_info "Set gnome keybindings"
-gsettings set org.gnome.settings-daemon.plugins.media-keys \
-  custom-keybindings \
-  "['/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/launch-smile/']"
+# Keybindings
 
-gsettings set \
-  org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/launch-smile/ \
-  name 'Launch Smile'
-gsettings set \
-  org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/launch-smile/ \
-  command 'flatpak run it.mijorus.smile'
-gsettings set \
-  org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/launch-smile/ \
-  binding '<Super>period'
+[org/gnome/settings-daemon/plugins/media-keys]
+custom-keybindings=['/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/launch-smile/']
+
+[org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/launch-smile]
+name='Launch Smile'
+command='flatpak run it.mijorus.smile'
+binding='<Super>period'
+EOF
 
 log_success "User setup completed."
 log_success "All done, restart your computer."
