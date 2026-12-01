@@ -52,12 +52,16 @@ brew "yq"
 # Master Docker like a pro, right from your terminal
 brew "jr-k/d4s/d4s", trusted: true
 # Extra Wallpapers for Bluefin
-cask "ublue-os/tap/bluefin-wallpapers-extra", trusted: true
+cask "projectbluefin/tap/bluefin-wallpapers-extra", trusted: true
 # System management tool for bootc-based installations
 cask "projectbluefin/tap/chairlift", trusted: true
+# Monospaced typeface with programming ligatures for terminals and editors
 cask "font-cascadia-code"
+# Monospaced coding typeface with ligatures and Nerd Fonts icons
 cask "font-cascadia-code-nf"
+# Monospaced Cascadia typeface with unjoined programming operators
 cask "font-cascadia-mono"
+# Monospaced coding typeface with Powerline symbols and unjoined operators
 cask "font-cascadia-mono-pl"
 # Open-source code editor
 cask "ublue-os/tap/vscodium-linux", trusted: true
@@ -65,11 +69,12 @@ vscode "editorconfig.editorconfig"
 vscode "golang.go"
 vscode "mads-hartmann.bash-ide-vscode"
 vscode "tamasfe.even-better-toml"
+flatpak "app.rufin.rufin"
 flatpak "com.bitwarden.desktop"
 flatpak "com.discordapp.Discord"
 flatpak "com.github.tchx84.Flatseal"
+flatpak "com.makemkv.MakeMKV"
 flatpak "com.mattjakeman.ExtensionManager"
-flatpak "com.poweriso.PowerISO"
 flatpak "com.usebottles.bottles"
 flatpak "com.valvesoftware.Steam"
 flatpak "io.github.deterous.redumper-gui"
@@ -79,9 +84,7 @@ flatpak "io.github.tunix.valhalla", remote: "flatpark", url: "https://dl.flatpar
 flatpak "io.gitlab.news_flash.NewsFlash"
 flatpak "io.missioncenter.MissionCenter"
 flatpak "it.mijorus.smile"
-flatpak "moe.kopuz.kopuz"
 flatpak "net.cozic.joplin_desktop"
-flatpak "nl.andreasknoben.Laser"
 flatpak "org.audacityteam.Audacity"
 flatpak "org.gnome.Calculator"
 flatpak "org.gnome.Calendar"
@@ -101,6 +104,5 @@ flatpak "org.localsend.localsend_app"
 flatpak "org.mozilla.firefox"
 flatpak "org.musicbrainz.Picard"
 flatpak "org.raspberrypi.rpi-imager"
-flatpak "org.tunaos.compass", remote: "flatpark", url: "https://dl.flatpark.org/"
 flatpak "org.videolan.VLC"
 flatpak "page.tesk.Refine"
