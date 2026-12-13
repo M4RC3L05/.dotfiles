@@ -1,4 +1,3 @@
 [Context]
 shared=!network
-devices=!all;dri
 filesystems=~/.MakeMKV:ro;!host
