@@ -13,6 +13,7 @@ tray = true
 symbolic_tray_icon = false
 notifications = false
 control_notifications = true
+debug_logging = false
 
 [updates]
 automatic = false
@@ -63,6 +64,10 @@ background_blur = 0.08
 pane_boxes = false
 pane_box_opacity = 0.24
 lyrics_under_cover = false
+auto_hide = true
+hide_lyrics_controls = false
+auto_hide_seconds = 4.0
+video_click_toggles_playback = true
 
 [library]
 use_sort_tags = true
@@ -70,6 +75,10 @@ folder_albums = false
 fit_covers = false
 split_featured_artists = true
 prefer_distinct_track_covers = true
+half_stars = false
+write_tags = false
+offline = false
+offline_when_unreachable = false
 
 [playback]
 transition_mode = "Gapless"
@@ -83,7 +92,6 @@ clear_queue_includes_current = false
 loudness_normalization = "ReplayGain"
 loudness_normalization_scope = "Album"
 ebu_r128_target_lufs = -23.0
-write_ebu_r128_tags = false
 volume_scale = "Perceptual"
 stream_quality = "original"
 stream_cache_enabled = false
@@ -92,6 +100,17 @@ stream_cache_skips_local = true
 visualizer_fft_size = 4096
 visualizer_ignore_volume = true
 volume_step = 5
+start_restore = "ask"
+server_queue_saves = []
+skip_silence_between_tracks = false
+show_video = true
+video_mode = true
+video_in_sidebar = false
+lyrics_on_video = true
+subtitle_language = ""
+
+[playback.start_queue]
+kind = "newest"
 
 [auto_dj]
 refill_threshold = 1
@@ -99,6 +118,7 @@ refill_count = 5
 similar_artists = true
 same_artist = "Some"
 skip_low_rated = false
+steady_tempo = true
 
 [mix]
 albums = false
@@ -118,8 +138,13 @@ save_to_source = false
 karaoke_mode = true
 show_romanization = false
 show_furigana = false
-prefer_translations = false
 preferred_translation_language = "en"
+copy_to_downloads = false
+translations = "off"
+alignment = "center"
+inactive_opacity = 0.34
+inactive_scale = 0.92
+line_spacing = 20
 
 [metadata]
 external_lookups = false
@@ -201,3 +226,25 @@ settings = true
 download_on_mobile_data = false
 mobile_data_stream_cache_ahead = 1
 keep_running_in_background = false
+
+[mouse]
+track_activation = "play"
+track_middle_click = "nothing"
+
+[analysis]
+form = "Off"
+while_charging = true
+
+[search]
+scope = "live"
+sections = ["Tracks", "Albums", "Artists", "Genres", "Playlists"]
+
+[plugins]
+update_automatically = true
+
+[now_playing_files]
+cover = true
+cover_name = "cover.png"
+enabled = false
+folder = ""
+texts = [{ name = "artist.txt", template = "{artist}" }, { name = "title.txt", template = "{title}" }]
