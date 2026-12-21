@@ -1,0 +1,148 @@
+#!/usr/bin/env sh
+
+readonly ERROR_RETURN_VALUE="@@SYMBOL@@ERROR_RETURN_VALUE@@"
+readonly ERROR_RETURN_VALUE_MESSAGE_BOUNDARY="__"
+
+is_error() {
+	[ "${1#"$ERROR_RETURN_VALUE"}" != "$err" ]
+}
+
+get_error_message() {
+	err="$1"
+	result1=${err#"$ERROR_RETURN_VALUE"}
+	result2=${result1#"$ERROR_RETURN_VALUE_MESSAGE_BOUNDARY"}
+	
+	printf "%s" "$result2"
+}
+
+v_error() {
+	errMsg="$1"
+
+	if [ -n "${errMsg-}" ]; then
+		printf "%s%s%s" "$ERROR_RETURN_VALUE" "$ERROR_RETURN_VALUE_MESSAGE_BOUNDARY" "$errMsg"
+	else
+		printf "%s" "$ERROR_RETURN_VALUE"
+	fi
+}
+
+get_tag_value() {
+	if ! result=$(metaflac --show-tag="$1" "$2" 2>&1); then
+		v_error "$result"
+		return 1
+	fi
+
+	printf "%s" "${result#"$1="}"
+}
+
+set_lyrics() {
+	if ! result=$(metaflac --remove-tag=LYRICS "$2" 2>&1); then
+		v_error "$result"
+		return 1
+	fi
+
+	if ! result=$(metaflac --set-tag="LYRICS=$1" "$2" 2>&1); then
+		v_error "$result"
+		return 1
+	fi
+}
+
+normalize_lyrics() {
+	printf "%s\n" "${1-}" |
+		# Strip Windows carriage returns (\r) at line endings (CRLF -> LF).
+		sed 's/\r$//' |
+		# Drop LRC metadata header lines like [ti:...], [ar:...], [al:...].
+	    grep -v '^[[:space:]]*\[[a-zA-Z][a-zA-Z]*:[^]]*\][[:space:]]*$' |
+	    # Suppress all leading blank/whitespace-only lines from the top,
+	    # until the first non-whitespace character is found.
+	    sed -n '/[^[:space:]]/,$p' |
+	    # Trim leading and trailing spaces/tabs on every line; 
+	    # trailing whitespace-only lines become bare newlines, which $(...) strips automatically at the end.
+	    sed 's/^[[:space:]]*//; s/[[:space:]]*$//'
+}
+
+is_word_synced() {
+	printf '%s\n' "${1-}" | grep -Eq '<([0-9]{2}:)?[0-9]{2}:[0-9]{2}(\.[0-9]{1,3})?>'
+}
+
+fetch_lyrics() {
+	isrc="$1"
+
+	lyrics_text=$(curl --silent --fail --fail-with-body "https://lrc.red/s/$isrc.lrc" 2>&1)
+	status=$?
+
+	if [ $status -ne 0 ]; then
+		first_err="$lyrics_text"
+	fi
+
+
+	if [ $status -eq 0 ] && is_word_synced "$lyrics_text"; then 
+		normalize_lyrics "$lyrics_text"
+		return
+	fi
+
+	if ! lyrics_text=$(curl --silent --fail --fail-with-body "https://api.lrcmux.dev/get?isrc=$isrc&level=word&format=lrc&fetch=default" 2>&1); then
+		v_error "$(printf "First error: %s\nSecond error: %s" "$first_err" "$lyrics_text")"
+		return 1
+	fi
+
+	normalize_lyrics "$lyrics_text"
+}
+
+main() {
+	file_path=$(realpath "$1")
+	isrc="$2"
+	
+	if [ ! -f "$file_path" ]; then
+		echo "Path \"$file_path\" does not exists or is not a file"
+		return 1
+	fi
+
+	if [ -z "${isrc-}" ]; then
+		if ! isrc=$(get_tag_value "ISRC" "$file_path"); then
+			echo "Failed to get ISRC from file \"$file_path\""
+
+			if is_error "$isrc"; then
+				get_error_message "$isrc"
+			fi
+
+			return 1
+		fi
+	fi
+
+	if [ -z "${isrc-}" ]; then
+		echo "No ISRC found in \"$file_path\", specify one after the path"
+		return 1
+	fi
+
+	if [ "$(printf "%s\n" "$isrc" | wc -l)" -ne 1 ]; then
+		echo "Multiple ISRC found in file \"$file_path\", please specify one after the path"
+		echo "Found ISRC: $isrc"
+		return 1
+	fi
+
+
+	if ! lyrics=$(fetch_lyrics "$isrc"); then
+		echo "Could not fetch lyrics for \"$file_path\""
+
+		if is_error "$lyrics"; then
+			get_error_message "$lyrics"
+		fi
+				
+		return 1	
+	fi
+
+	if ! res=$(set_lyrics "$lyrics" "$file_path"); then
+		echo "Could not fetch lyrics for \"$file_path\""
+		
+		if is_error "$res"; then
+			get_error_message "$res"
+		fi
+				
+		return 1
+	fi
+
+	echo "Lyrics saved on \"$file_path\""
+	metaflac --show-tag=LYRICS "$file_path"
+}
+
+main "$@"
