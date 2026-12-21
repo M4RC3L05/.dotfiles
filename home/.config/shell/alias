@@ -5,3 +5,8 @@ alias proxyK8sServer="ssh -NL 6443:127.0.0.1:6443 mainserver"
 alias kubectl="kubecolor"
 alias code="codium"
 alias ffmpeg="/home/linuxbrew/.linuxbrew/bin/ffmpeg"
+alias whipper="podman run -ti --rm --pull=always \
+  --group-add keep-groups --device=/dev/cdrom --userns=keep-id:uid=1000,gid=1000 \
+  --mount type=bind,source=/home/main/.config/whipper,target=/home/worker/.config/whipper \
+  --mount type=bind,source=/home/main/Documents/rips,target=/output \
+  whipperteam/whipper"
