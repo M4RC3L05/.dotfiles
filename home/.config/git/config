@@ -10,6 +10,7 @@
 
 [init]
   defaultBranch = "main"
+	defaultObjectFormat = sha256
 
 [interactive]
   diffFilter = "delta --color-only"
