@@ -93,6 +93,7 @@ cask "ublue-os/tap/vscodium-linux", trusted: true
 vscode "editorconfig.editorconfig"
 vscode "golang.go"
 vscode "mads-hartmann.bash-ide-vscode"
+vscode "samverschueren.linter-xo"
 vscode "tamasfe.even-better-toml"
 flatpak "app.rufin.rufin"
 flatpak "com.bitwarden.desktop"
